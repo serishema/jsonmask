@@ -1,7 +1,7 @@
 /* jsonmask - A simple utility to mask sensitive information in JSON files. 
    copyright (c) serishema / Hyperspace System 2026
    MIT license - you may do as you wish with this.
-     
+
     this is a quick tool for anonymizing JSON data.
     It replaces all string data with *, sets all numeric data to 0 
     and all boolean data to false.
@@ -50,21 +50,6 @@ export function maskJson(value) {
   }
   return value;
 }
-
-// Example usage and quick self-test when run directly:
-  const sample = {
-    name: 'Alice',
-    age: 30,
-    nested: {
-      email: 'alice@example.com',
-      score: 98,
-      tags: ['admin', 'user'],
-      fn: () => 'ignored'
-    },
-    list: [1, 'two', {x: 'y', z: 3}],
-    none: null,
-    undef: undefined
-  };
 
 if (process.argv.length < 3) {
     console.log('Usage: node index.js <input.json> <output.json>');
